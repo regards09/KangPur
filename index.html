@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kang Pur - Jasa Bantuan Apa Saja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            /* Latar belakang batik dengan fallback gradien hangat yang elegan */
+            background-image: linear-gradient(rgba(255, 250, 240, 0.85), rgba(245, 230, 204, 0.9)), url('a7bb45ea75bce7a8c1fea0a0c296f702.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-serif-header {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        .gold-border {
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12 flex justify-center items-start">
+
+    <!-- Main Container (Mobile App Frame) -->
+    <div class="w-full max-w-md min-h-screen bg-transparent relative shadow-2xl overflow-hidden flex flex-col">
+        
+        <!-- Decorative Top Border -->
+        <div class="h-2 bg-gradient-to-r from-yellow-500 via-amber-400 to-yellow-600 w-full"></div>
+
+        <!-- Header / Typography Section -->
+        <div class="pt-12 pb-6 px-6 text-center relative z-10">
+            <!-- Ornamen Dekoratif Atas -->
+            <div class="flex items-center justify-center gap-2 mb-2 text-amber-600">
+                <div class="h-[1px] w-8 bg-amber-500 opacity-50"></div>
+                <i class="fas fa-scroll text-xs"></i>
+                <div class="h-[1px] w-8 bg-amber-500 opacity-50"></div>
+            </div>
+
+            <!-- Teks Utama Berukuran Besar & Anggun -->
+            <h1 class="font-serif-header text-4xl font-extrabold text-slate-900 tracking-tight drop-shadow-sm">
+                Kang Pur
+            </h1>
+            
+            <!-- Subtitle Slogan Jasa -->
+            <p class="text-xs text-amber-800 font-extrabold tracking-widest uppercase mt-2">
+                Jasa Bantuan Apa Saja
+            </p>
+
+            <!-- Ornamen Dekoratif Bawah -->
+            <div class="w-32 h-[1.5px] bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-4"></div>
+            <p class="text-[11px] text-slate-500 italic mt-2">"Minta Tolung Nopo Mawon, Siyap Mbantu Kanthi Ikhlas"</p>
+        </div>
+
+        <!-- Notification Message Box -->
+        <div id="toast" class="mx-5 mb-4 p-3 rounded-xl bg-red-100 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2 hidden">
+            <i class="fas fa-exclamation-circle text-sm"></i>
+            <span id="toast-text">Nyuwun tulung isi data sing lengkap nggih!</span>
+        </div>
+
+        <!-- Services Section -->
+        <div class="px-5 flex-grow">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                    <i class="fas fa-list-check text-amber-600"></i> Pilih Layanan Kito
+                </h2>
+                <span class="text-[10px] bg-amber-200 text-amber-950 font-extrabold px-2.5 py-1 rounded-full uppercase">Saged Nego</span>
+            </div>
+            
+            <div id="service-list" class="space-y-3">
+                <!-- Services will be injected here by Javascript -->
+            </div>
+        </div>
+
+        <!-- Keranjang & Pemesanan -->
+        <div class="mt-8 mx-5 mb-6 glass-card p-5 rounded-3xl shadow-xl relative border-t-4 border-amber-500">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b border-amber-200/60">
+                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <i class="fas fa-shopping-basket text-amber-600"></i> Keranjang Layanan
+                </h3>
+                <span id="cart-count" class="bg-amber-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            
+            <!-- List Item di Keranjang -->
+            <ul id="cart-items" class="text-xs mb-5 space-y-2 max-h-40 overflow-y-auto">
+                <li id="empty-cart" class="text-gray-400 italic text-center py-2">Munggah lan pilih layanan ing dhuwur...</li>
+            </ul>
+            
+            <!-- Form Pengisian -->
+            <div class="space-y-3 border-t border-dashed border-amber-200 pt-4">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Sopo asmo panjenengan?" class="w-full p-2.5 rounded-xl border border-amber-200 bg-white/90 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Alamat Lengkap</label>
+                    <input type="text" id="alamat" placeholder="Kirim teng pundi?" class="w-full p-2.5 rounded-xl border border-amber-200 bg-white/90 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Jumlah Tenaga</label>
+                        <input type="number" id="jumlah" placeholder="Tiyang pinten?" class="w-full p-2.5 rounded-xl border border-amber-200 bg-white/90 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Penawaran Regi</label>
+                        <input type="number" id="harga" placeholder="Pinten? (Rp)" class="w-full p-2.5 rounded-xl border border-amber-200 bg-white/90 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition">
+                    </div>
+                </div>
+                <!-- Petunjuk Harga -->
+                <p class="text-[9px] text-amber-700/90 italic -mt-1">*Kosongi mawon kolom regi menawi ajeng maringi seikhlasipun</p>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase text-slate-600 mb-1">Catetan Tambahan</label>
+                    <textarea id="catatan" placeholder="Detail bantuan liyane sing dibutuhake..." class="w-full p-2.5 rounded-xl border border-amber-200 bg-white/90 text-sm focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition h-16 resize-none"></textarea>
+                </div>
+            </div>
+            
+            <!-- Tombol Kirim -->
+            <button onclick="checkout()" class="w-full mt-5 bg-slate-900 text-yellow-400 py-3.5 rounded-2xl font-bold text-sm hover:bg-slate-800 transition duration-200 flex items-center justify-center gap-2 shadow-lg">
+                <i class="fab fa-whatsapp text-lg text-green-400"></i> Kirim Pesanan via WhatsApp
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 text-[10px] text-amber-950 font-bold bg-white/60 mt-auto border-t border-amber-200/40">
+            <p>Amanah • Jujur • Kerja Kanthi Ati • Tepat Waktu</p>
+        </footer>
+    </div>
+
+    <script>
+        const layanan = [
+            { id: 1, nama: "Resik-resik Omah", icon: "fa-broom", desc: "Kebersihan kamar, omah, & pekarangan" },
+            { id: 2, nama: "Ngethok Suket", icon: "fa-leaf", desc: "Ngrumat taman & ngethok suket rimbun" },
+            { id: 3, nama: "Angkut Barang", icon: "fa-truck-moving", desc: "Bantuan ngusung barang & pindahan" },
+            { id: 4, nama: "Bongkar Pasang", icon: "fa-screwdriver-wrench", desc: "Perakitan kasur, lemari, & mebel" },
+            { id: 5, nama: "Pengecatan", icon: "fa-brush", desc: "Ngecet tembok, pager, & kayu" },
+            { id: 6, nama: "Perbaikan Kayu/Pagar", icon: "fa-hammer", desc: "Ndandani pager & prabotan kayu rusak" },
+            { id: 7, nama: "Tenaga Serabutan", icon: "fa-user-clock", desc: "Jasa harian nopo mawon siyap" },
+            { id: 8, nama: "Layanan Liyane", icon: "fa-plus-circle", desc: "Nyuwun bantuan liyane (tulis ing catetan)" }
+        ];
+
+        const listContainer = document.getElementById('service-list');
+        
+        layanan.forEach(item => {
+            listContainer.innerHTML += `
+            <div class="glass-card p-3.5 rounded-2xl flex items-center gap-4 shadow-sm hover:shadow-md transition duration-300 relative group overflow-hidden border border-amber-100">
+                <div class="w-12 h-12 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center text-lg shadow-inner">
+                    <i class="fas ${item.icon}"></i>
+                </div>
+                <div class="flex-grow">
+                    <p class="font-bold text-xs text-slate-800">${item.nama}</p>
+                    <p class="text-[10px] text-slate-500 mt-0.5 leading-tight">${item.desc}</p>
+                </div>
+                <button onclick="tambahJasa('${item.nama}')" class="bg-amber-500 text-slate-950 px-4 py-1.5 rounded-xl text-[11px] font-bold hover:bg-amber-600 active:scale-95 transition-all">
+                    Pilih
+                </button>
+            </div>`;
+        });
+
+        let keranjang = [];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        function tambahJasa(namaJasa) {
+            if(!keranjang.includes(namaJasa)) {
+                keranjang.push(namaJasa);
+                updateKeranjang();
+            } else {
+                showToast(`"${namaJasa}" sampun wonten ing keranjang!`);
+            }
+        }
+
+        function hapusJasa(namaJasa) {
+            keranjang = keranjang.filter(item => item !== namaJasa);
+            updateKeranjang();
+        }
+
+        function updateKeranjang() {
+            const list = document.getElementById('cart-items');
+            const countBadge = document.getElementById('cart-count');
+            countBadge.innerText = keranjang.length;
+
+            list.innerHTML = keranjang.length === 0 ? '<li id="empty-cart" class="text-gray-400 italic text-center py-2">Munggah lan pilih layanan ing dhuwur...</li>' : "";
+            
+            keranjang.forEach(item => {
+                list.innerHTML += `
+                <li class="flex justify-between items-center bg-amber-50 border border-amber-200/60 p-2.5 px-3 rounded-xl transition duration-200">
+                    <div class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                        <span class="text-xs font-bold text-slate-800">${item}</span>
+                    </div>
+                    <button onclick="hapusJasa('${item}')" class="text-red-500 hover:text-red-700 p-1 transition">
+                        <i class="fas fa-trash-can text-sm"></i>
+                    </button>
+                </li>`;
+            });
+        }
+
+        function checkout() {
+            const nama = document.getElementById('nama').value.trim();
+            const alamat = document.getElementById('alamat').value.trim();
+            const jumlah = document.getElementById('jumlah').value.trim();
+            const harga = document.getElementById('harga').value.trim();
+            const catatan = document.getElementById('catatan').value.trim();
+            
+            if(keranjang.length === 0) {
+                showToast("Monggo pilih layanane rumiyin!");
+                return;
+            }
+            if(!nama || !alamat || !jumlah) {
+                showToast("Nyuwun tulung Nama, Alamat, lan Jumlah Tenaga diisi nggih!");
+                return;
+            }
+
+            // Memformat harga menjadi Rupiah, atau memberi pesan seikhlasnya jika dikosongi
+            const formattedHarga = harga ? `Rp ${parseInt(harga).toLocaleString('id-ID')}` : 'Seikhlasipun (Monggo Mawon)';
+
+            // Menambahkan parikan lucu dalam bahasa Jawa
+            const parikan = `*Parikan dinten niki:*%0A_Wajik klethik gulone jowo_%0A_Enten perkoro abot ra usah kuciwo_%0A_Kang Pur teko, ati dadi lego!_ 🥳%0A%0A`;
+
+            // Membuat pesan WA dengan menambahkan Penawaran Regi
+            const pesan = `Halo Kang Pur, kulo badhe nyuwun bantuan:%0A%0A` +
+                          parikan +
+                          `*Layanan:* ${keranjang.join(", ")}%0A` +
+                          `*Nama:* ${nama}%0A` +
+                          `*Alamat:* ${alamat}%0A` +
+                          `*Jumlah Tenaga:* ${jumlah} tiyang%0A` +
+                          `*Penawaran Regi:* ${formattedHarga}%0A` +
+                          `*Catetan:* ${catatan ? catatan : '-'}%0A%0A` +
+                          `Matur nuwun sanget Kang Pur.`;
+            
+            window.open(`https://wa.me/6282137961561?text=${pesan}`, '_blank');
+        }
+    </script>
+</body>
+</html>
